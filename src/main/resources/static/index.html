@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#172554" />
+  <title>PrepMate | Interview Practice</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">P</div>
+        <span>PrepMate</span>
+      </div>
+
+      <p class="sidebar-label">WORKSPACE</p>
+
+      <nav class="sidebar-nav">
+        <a href="#dashboardSection" class="nav-link active">
+          <span>▦</span> Dashboard
+        </a>
+        <a href="#practiceSection" class="nav-link">
+          <span>✎</span> Practice
+        </a>
+        <a href="#historySection" class="nav-link">
+          <span>◷</span> Answer History
+        </a>
+        <a href="#weakQuestionsSection" class="nav-link">
+          <span>↻</span> Weak Questions
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Keep learning.</p>
+        <span>Keep improving.</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <!-- Dashboard -->
+      <section
+        id="dashboardSection"
+        class="dashboard-section page-section active"
+      >
+        <header class="top-header">
+          <div>
+            <p class="header-label">INTERVIEW PREPARATION</p>
+            <h1>Welcome to PrepMate</h1>
+            <p class="header-subtitle">
+              Practice, improve and track your progress.
+            </p>
+          </div>
+        </header>
+
+        <div class="section-heading">
+          <div>
+            <h2>My Progress</h2>
+            <p>Here's an overview of your practice activity.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+
+          <div class="stat-card total-card">
+            <span class="stat-label">Total Answers</span>
+            <p id="totalAnswers">0</p>
+            <span class="stat-description">All submissions</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-label">Java</span>
+            <p id="javaAnswers">0</p>
+            <span class="stat-description">Java practice</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-label">OOP</span>
+            <p id="oopAnswers">0</p>
+            <span class="stat-description">OOP practice</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-label">DBMS</span>
+            <p id="dbmsAnswers">0</p>
+            <span class="stat-description">DBMS practice</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-label">SQL</span>
+            <p id="sqlAnswers">0</p>
+            <span class="stat-description">SQL practice</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-label">HR</span>
+            <p id="hrAnswers">0</p>
+            <span class="stat-description">HR practice</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Practice -->
+      <section
+        id="practiceSection"
+        class="practice-section page-section"
+      >
+        <div class="section-heading">
+          <div>
+            <h2>Practice Interview Questions</h2>
+            <p>Select a category and test your knowledge.</p>
+          </div>
+        </div>
+
+        <div class="practice-panel">
+
+          <label for="category">Choose a category</label>
+
+          <select id="category">
+            <option value="All">All Categories</option>
+            <option value="Java">Java</option>
+            <option value="OOP">OOP</option>
+            <option value="DBMS">DBMS</option>
+            <option value="SQL">SQL</option>
+            <option value="HR">HR</option>
+          </select>
+
+          <button id="newQuestionBtn" type="button">
+            Get a question
+          </button>
+
+          <section id="questionBox" class="question-box hidden">
+
+            <span id="questionCategory" class="tag"></span>
+
+            <h2 id="questionText"></h2>
+
+            <textarea
+              id="answer"
+              rows="7"
+              placeholder="Type your answer here..."
+              aria-label="Write your interview answer"
+            ></textarea>
+
+            <div class="row">
+              <span id="wordCount">0 words</span>
+
+              <button id="submitBtn" type="button">
+                Submit answer
+              </button>
+            </div>
+
+            <div
+              id="modelAnswerSection"
+              class="model-answer-section hidden"
+            >
+              <h3>Model Answer</h3>
+              <p id="modelAnswerText"></p>
+            </div>
+
+            <div id="ratingSection" class="rating-section hidden">
+
+              <h3>Rate Your Answer</h3>
+
+              <p>
+                Compare your answer with the model answer.
+                How well do you think you performed?
+              </p>
+
+              <div class="rating-options">
+                <button type="button" class="rating-btn" data-rating="1"
+                  aria-label="Rate 1 out of 5">1 ★</button>
+                <button type="button" class="rating-btn" data-rating="2"
+                  aria-label="Rate 2 out of 5">2 ★</button>
+                <button type="button" class="rating-btn" data-rating="3"
+                  aria-label="Rate 3 out of 5">3 ★</button>
+                <button type="button" class="rating-btn" data-rating="4"
+                  aria-label="Rate 4 out of 5">4 ★</button>
+                <button type="button" class="rating-btn" data-rating="5"
+                  aria-label="Rate 5 out of 5">5 ★</button>
+              </div>
+
+              <button id="saveRatingBtn" type="button" disabled>
+                Save Rating
+              </button>
+
+              <p id="ratingMessage" aria-live="polite"></p>
+
+            </div>
+          </section>
+
+          <p id="message" class="message" aria-live="polite"></p>
+
+        </div>
+      </section>
+
+      <!-- Answer History -->
+      <section
+        id="historySection"
+        class="history-section page-section"
+      >
+        <div class="section-heading history-header">
+          <div>
+            <h2>My Answer History</h2>
+            <p>Review your previous submissions.</p>
+          </div>
+
+          <button id="refreshHistoryBtn" type="button">
+            Refresh History
+          </button>
+        </div>
+
+        <div id="historyContainer">
+          <p>Your saved answers will appear here.</p>
+        </div>
+      </section>
+
+      <!-- Weak Questions -->
+      <section
+        id="weakQuestionsSection"
+        class="history-section page-section"
+      >
+        <div class="section-heading">
+          <div>
+            <h2>Weak Questions</h2>
+            <p>
+              Revisit questions where your latest rated attempt
+              received a score of 1 or 2.
+            </p>
+          </div>
+
+          <button id="refreshWeakQuestionsBtn" type="button">
+            Refresh
+          </button>
+        </div>
+
+        <div id="weakQuestionsContainer">
+          <p>Your weak questions will appear here.</p>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        PrepMate · Practice consistently. Grow confidently.
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
