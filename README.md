@@ -1,17 +1,34 @@
 
 # PrepMate – Interview Preparation Platform
 
-PrepMate is a full-stack interview preparation platform built with Java, Spring Boot, MySQL and JavaScript. It helps users practise technical and HR interview questions, evaluate their answers, identify weak areas and plan their preparation before an upcoming interview.
+PrepMate is a full-stack interview preparation platform built using Java, Spring Boot, MySQL and JavaScript. It helps users practise technical and HR interview questions, evaluate their answers, identify weak areas and plan their preparation before an upcoming interview.
 
 ## Features
 
-- **Question Practice:** Practise questions from Java, OOP, DBMS, SQL and HR categories.
-- **Model Answers:** Review reference answers to understand important concepts.
+- **Question Practice:** Practise Java, OOP, DBMS, SQL and HR questions.
+- **Model Answers:** Review reference answers.
 - **Answer History:** Save and revisit submitted answers.
-- **Self-Rating:** Rate your own answers on a scale of 1–5.
-- **Weak Question Revision:** Identify questions that need more practice based on your latest self-rating.
-- **Interview Countdown:** Set an upcoming interview date and track the remaining days.
+- **Self-Rating:** Rate answers on a scale of 1–5.
+- **Weak Question Revision:** Identify questions that need more practice based on the latest self-rating.
+- **Interview Countdown:** Track the days remaining before an upcoming interview.
 - **Preparation Planner:** Calculate daily preparation targets and prioritise weak and unattempted questions.
+
+## Screenshots
+
+### Dashboard
+![PrepMate Dashboard](screenshots/dashboard.png)
+
+### Question Practice
+![Question Practice](screenshots/practice.png)
+
+### Answer History
+![Answer History](screenshots/history.png)
+
+### Weak Questions
+![Weak Questions](screenshots/weak-questions.png)
+
+### Interview Countdown and Preparation Planner
+![Interview Planner](screenshots/interview-planner.png)
 
 ## Tech Stack
 
@@ -22,7 +39,7 @@ PrepMate is a full-stack interview preparation platform built with Java, Spring 
 | Spring Data JPA | Database operations |
 | MySQL | Relational database |
 | HTML5 | Frontend structure |
-| CSS3 | Frontend styling |
+| CSS3 | Styling |
 | JavaScript | Frontend functionality |
 | Maven | Build and dependency management |
 | Git & GitHub | Version control |
@@ -47,6 +64,7 @@ PrepMate/
 │   │       ├── application.properties
 │   │       └── application.properties.example
 │   └── test/
+├── screenshots/
 ├── pom.xml
 ├── mvnw
 ├── mvnw.cmd
@@ -56,8 +74,6 @@ PrepMate/
 ## Getting Started
 
 ### Prerequisites
-
-Install the following:
 
 - Java JDK 17 or later
 - MySQL Server
@@ -72,13 +88,11 @@ cd Prepmate
 
 ### 2. Create the MySQL database
 
-Open MySQL and execute:
-
 ```sql
 CREATE DATABASE prepmate;
 ```
 
-### 3. Configure database connection
+### 3. Configure the database connection
 
 Copy the example configuration:
 
@@ -86,9 +100,9 @@ Copy the example configuration:
 Copy-Item .\src\main\resources\application.properties.example .\src\main\resources\application.properties
 ```
 
-Open `application.properties` and enter your local MySQL username and password.
+Update the MySQL username and password in `application.properties` to match your local setup.
 
-Do not upload your actual database credentials to GitHub.
+Keep your actual database credentials private. Never commit this file.
 
 ### 4. Run the application
 
@@ -98,17 +112,11 @@ On Windows PowerShell:
 .\mvnw.cmd spring-boot:run
 ```
 
-### 5. Open PrepMate
+### 5. Open the application
 
 Visit:
 
-```text
 http://localhost:8080
-```
-
-## Database
-
-PrepMate uses MySQL with Spring Data JPA to store questions and answer history, including self-ratings.
 
 ## Future Enhancements
 
@@ -120,13 +128,11 @@ PrepMate uses MySQL with Spring Data JPA to store questions and answer history, 
 
 **Aditi Kumari**
 
-B.Tech – Information Technology
-
+B.Tech – Information Technology  
 Haldia Institute of Technology
 
-GitHub: [aditikumari0502](https://github.com/aditikumari0502)
-
-LinkedIn: [Aditi Kumari](https://www.linkedin.com/in/aditi-kumari-a5877034a/)
+- GitHub: [aditikumari0502](https://github.com/aditikumari0502)
+- LinkedIn: [Aditi Kumari](https://www.linkedin.com/in/aditi-kumari-a5877034a/)
 
 ---
 
