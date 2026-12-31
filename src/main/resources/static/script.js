@@ -78,6 +78,35 @@ const refreshWeakQuestionsBtn =
     document.getElementById("refreshWeakQuestionsBtn");
 
 
+// ---------- Interview countdown elements ----------
+
+const interviewDateInput =
+    document.getElementById("interviewDate");
+
+const saveInterviewDateBtn =
+    document.getElementById("saveInterviewDateBtn");
+
+const countdownMessage =
+    document.getElementById("countdownMessage");
+
+const countdownResult =
+    document.getElementById("countdownResult");
+
+const daysRemaining =
+    document.getElementById("daysRemaining");
+
+const countdownSubtitle =
+    document.getElementById("countdownSubtitle");
+
+const dailyTarget =
+    document.getElementById("dailyTarget");
+
+const countdownTasks =
+    document.getElementById("countdownTasks");
+
+const INTERVIEW_DATE_KEY = "prepmateInterviewDate";
+
+
 // ==========================================
 // 1. LOAD QUESTIONS
 // ==========================================
@@ -498,6 +527,8 @@ async function loadAnswerHistory() {
 
         displayWeakQuestions();
 
+        updateCountdownPlan();
+
     } catch (error) {
 
         console.error("Answer history error:", error);
@@ -507,6 +538,9 @@ async function loadAnswerHistory() {
 
         weakQuestionsContainer.textContent =
             "Could not load weak questions.";
+
+        countdownTasks.textContent =
+            "Could not load your preparation tasks.";
 
     }
 
@@ -750,7 +784,355 @@ function displayWeakQuestions() {
 
 
 // ==========================================
-// 13. OPEN QUESTION FOR REVISION
+// 13. INTERVIEW COUNTDOWN PLAN
+// ==========================================
+
+// Get today's date in local YYYY-MM-DD format
+
+function getTodayDateString() {
+
+    const today = new Date();
+
+    const year = today.getFullYear();
+
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+// Validate YYYY-MM-DD and reject impossible dates
+
+function isValidInterviewDate(dateString) {
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+        return false;
+    }
+
+    const parts = dateString.split("-").map(Number);
+
+    const date = new Date(
+        parts[0],
+        parts[1] - 1,
+        parts[2]
+    );
+
+    return (
+        date.getFullYear() === parts[0] &&
+        date.getMonth() === parts[1] - 1 &&
+        date.getDate() === parts[2]
+    );
+
+}
+
+
+// Calculate days remaining using calendar dates
+
+function calculateDaysRemaining(interviewDate) {
+
+    const today = getTodayDateString();
+
+    const todayParts = today.split("-").map(Number);
+
+    const interviewParts = interviewDate.split("-").map(Number);
+
+    const todayUTC = Date.UTC(
+        todayParts[0],
+        todayParts[1] - 1,
+        todayParts[2]
+    );
+
+    const interviewUTC = Date.UTC(
+        interviewParts[0],
+        interviewParts[1] - 1,
+        interviewParts[2]
+    );
+
+    return Math.round(
+        (interviewUTC - todayUTC) / (1000 * 60 * 60 * 24)
+    );
+
+}
+
+
+// Get question priority groups
+
+function getCountdownQuestionGroups() {
+
+    const latestRatedAnswers = getLatestRatedAnswers();
+
+    const weakQuestionIds = new Set();
+
+    latestRatedAnswers.forEach(answer => {
+
+        if (answer.selfRating <= 2) {
+            weakQuestionIds.add(answer.questionId);
+        }
+
+    });
+
+    const attemptedQuestionIds = new Set(
+        answerHistory.map(answer => answer.questionId)
+    );
+
+    const weakQuestions = questions.filter(
+        question => weakQuestionIds.has(question.id)
+    );
+
+    const unattemptedQuestions = questions.filter(
+        question => !attemptedQuestionIds.has(question.id)
+    );
+
+    const remainingQuestions = questions.filter(
+        question =>
+            attemptedQuestionIds.has(question.id) &&
+            !weakQuestionIds.has(question.id)
+    );
+
+    return {
+        weakQuestions,
+        unattemptedQuestions,
+        remainingQuestions
+    };
+
+}
+
+
+// Display a question group
+
+function displayCountdownGroup(title, questionList) {
+
+    const heading = document.createElement("h4");
+
+    heading.textContent = title;
+
+    countdownTasks.appendChild(heading);
+
+    if (questionList.length === 0) {
+
+        const emptyMessage = document.createElement("p");
+
+        emptyMessage.textContent =
+            "No questions in this category.";
+
+        countdownTasks.appendChild(emptyMessage);
+
+        return;
+
+    }
+
+    questionList.forEach(question => {
+
+        const card = document.createElement("div");
+
+        card.className = "history-card";
+
+        const category = document.createElement("span");
+
+        category.className = "tag";
+
+        category.textContent = question.category;
+
+        const questionText = document.createElement("p");
+
+        questionText.textContent = question.text;
+
+        card.appendChild(category);
+
+        card.appendChild(questionText);
+
+        countdownTasks.appendChild(card);
+
+    });
+
+}
+
+
+// Display the complete countdown plan
+
+function updateCountdownPlan() {
+
+    const interviewDate =
+        localStorage.getItem(INTERVIEW_DATE_KEY);
+
+    if (!interviewDate) {
+
+        countdownResult.classList.add("hidden");
+
+        return;
+
+    }
+
+    if (!isValidInterviewDate(interviewDate)) {
+
+        localStorage.removeItem(INTERVIEW_DATE_KEY);
+
+        interviewDateInput.value = "";
+
+        countdownResult.classList.add("hidden");
+
+        countdownMessage.textContent =
+            "Saved interview date is invalid. Please select a date again.";
+
+        return;
+
+    }
+
+    const remainingDays =
+        calculateDaysRemaining(interviewDate);
+
+    if (remainingDays < 0) {
+
+        localStorage.removeItem(INTERVIEW_DATE_KEY);
+
+        interviewDateInput.value = "";
+
+        countdownResult.classList.add("hidden");
+
+        countdownMessage.textContent =
+            "Your saved interview date has passed. Please select a future date.";
+
+        return;
+
+    }
+
+    interviewDateInput.value = interviewDate;
+
+    countdownMessage.textContent = "";
+
+    countdownResult.classList.remove("hidden");
+
+    const groups = getCountdownQuestionGroups();
+
+    const weakQuestions = groups.weakQuestions;
+
+    const unattemptedQuestions = groups.unattemptedQuestions;
+
+    const remainingQuestions = groups.remainingQuestions;
+
+    const priorityCount =
+        weakQuestions.length + unattemptedQuestions.length;
+
+    if (remainingDays === 0) {
+
+        daysRemaining.textContent =
+            "Your interview is today!";
+
+        countdownSubtitle.textContent =
+            "Focus on revising your weak questions first.";
+
+        dailyTarget.textContent =
+            `Weak questions to revise: ${weakQuestions.length}. ` +
+            `Unattempted questions: ${unattemptedQuestions.length}.`;
+
+    } else {
+
+        daysRemaining.textContent =
+            remainingDays === 1
+                ? "1 day remaining"
+                : `${remainingDays} days remaining`;
+
+        const dateParts = interviewDate.split("-").map(Number);
+
+        const parsedDate = new Date(
+            dateParts[0],
+            dateParts[1] - 1,
+            dateParts[2]
+        );
+
+        countdownSubtitle.textContent =
+            `Interview date: ${parsedDate.toLocaleDateString()}`;
+
+        const target = Math.ceil(
+            priorityCount / remainingDays
+        );
+
+        dailyTarget.textContent =
+            `Your daily target: ${target} questions per day. ` +
+            `(${priorityCount} priority questions over ${remainingDays} days)`;
+
+    }
+
+    countdownTasks.innerHTML = "";
+
+    displayCountdownGroup(
+        "Priority 1: Weak Questions",
+        weakQuestions
+    );
+
+    displayCountdownGroup(
+        "Priority 2: Unattempted Questions",
+        unattemptedQuestions
+    );
+
+    displayCountdownGroup(
+        "Priority 3: Other Questions",
+        remainingQuestions
+    );
+
+}
+
+
+// Save interview date
+
+function saveInterviewDate() {
+
+    const selectedDate = interviewDateInput.value;
+
+    if (!selectedDate) {
+
+        countdownMessage.textContent =
+            "Please select your interview date.";
+
+        countdownResult.classList.add("hidden");
+
+        return;
+
+    }
+
+    if (!isValidInterviewDate(selectedDate)) {
+
+        countdownMessage.textContent =
+            "Please select a valid interview date.";
+
+        countdownResult.classList.add("hidden");
+
+        return;
+
+    }
+
+    const remainingDays =
+        calculateDaysRemaining(selectedDate);
+
+    if (remainingDays < 0) {
+
+        countdownMessage.textContent =
+            "Past dates are not allowed. Please select today or a future date.";
+
+        countdownResult.classList.add("hidden");
+
+        return;
+
+    }
+
+    localStorage.setItem(
+        INTERVIEW_DATE_KEY,
+        selectedDate
+    );
+
+    countdownMessage.textContent =
+        "Interview date saved successfully!";
+
+    updateCountdownPlan();
+
+}
+
+
+// ==========================================
+// 14. OPEN QUESTION FOR REVISION
 // ==========================================
 
 function openQuestionForRevision(question) {
@@ -783,7 +1165,7 @@ function openQuestionForRevision(question) {
 
 
 // ==========================================
-// 14. UPDATE DASHBOARD STATISTICS
+// 15. UPDATE DASHBOARD STATISTICS
 // ==========================================
 
 function updateDashboard() {
@@ -816,16 +1198,20 @@ function updateDashboard() {
     });
 
     javaAnswers.textContent = categoryCounts.Java;
+
     oopAnswers.textContent = categoryCounts.OOP;
+
     dbmsAnswers.textContent = categoryCounts.DBMS;
+
     sqlAnswers.textContent = categoryCounts.SQL;
+
     hrAnswers.textContent = categoryCounts.HR;
 
 }
 
 
 // ==========================================
-// 15. SIDEBAR PAGE NAVIGATION
+// 16. SIDEBAR PAGE NAVIGATION
 // ==========================================
 
 const navigationLinks =
@@ -880,7 +1266,7 @@ navigationLinks.forEach(link => {
 
 
 // ==========================================
-// 16. EVENT LISTENERS
+// 17. EVENT LISTENERS
 // ==========================================
 
 newQuestionBtn.addEventListener(
@@ -925,9 +1311,14 @@ saveRatingBtn.addEventListener(
     saveRating
 );
 
+saveInterviewDateBtn.addEventListener(
+    "click",
+    saveInterviewDate
+);
+
 
 // ==========================================
-// 17. START APPLICATION
+// 18. START APPLICATION
 // ==========================================
 
 async function initializeApp() {

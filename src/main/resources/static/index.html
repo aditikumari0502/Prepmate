@@ -12,6 +12,7 @@
 <body>
   <div class="app-layout">
 
+    <!-- Sidebar -->
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-icon">P</div>
@@ -24,14 +25,21 @@
         <a href="#dashboardSection" class="nav-link active">
           <span>▦</span> Dashboard
         </a>
+
         <a href="#practiceSection" class="nav-link">
           <span>✎</span> Practice
         </a>
+
         <a href="#historySection" class="nav-link">
           <span>◷</span> Answer History
         </a>
+
         <a href="#weakQuestionsSection" class="nav-link">
           <span>↻</span> Weak Questions
+        </a>
+
+        <a href="#countdownSection" class="nav-link">
+          <span>◷</span> Interview Countdown
         </a>
       </nav>
 
@@ -41,6 +49,7 @@
       </div>
     </aside>
 
+    <!-- Main Content -->
     <main class="main-content">
 
       <!-- Dashboard -->
@@ -174,16 +183,20 @@
               </p>
 
               <div class="rating-options">
-                <button type="button" class="rating-btn" data-rating="1"
-                  aria-label="Rate 1 out of 5">1 ★</button>
-                <button type="button" class="rating-btn" data-rating="2"
-                  aria-label="Rate 2 out of 5">2 ★</button>
-                <button type="button" class="rating-btn" data-rating="3"
-                  aria-label="Rate 3 out of 5">3 ★</button>
-                <button type="button" class="rating-btn" data-rating="4"
-                  aria-label="Rate 4 out of 5">4 ★</button>
-                <button type="button" class="rating-btn" data-rating="5"
-                  aria-label="Rate 5 out of 5">5 ★</button>
+                <button type="button" class="rating-btn"
+                  data-rating="1" aria-label="Rate 1 out of 5">1 ★</button>
+
+                <button type="button" class="rating-btn"
+                  data-rating="2" aria-label="Rate 2 out of 5">2 ★</button>
+
+                <button type="button" class="rating-btn"
+                  data-rating="3" aria-label="Rate 3 out of 5">3 ★</button>
+
+                <button type="button" class="rating-btn"
+                  data-rating="4" aria-label="Rate 4 out of 5">4 ★</button>
+
+                <button type="button" class="rating-btn"
+                  data-rating="5" aria-label="Rate 5 out of 5">5 ★</button>
               </div>
 
               <button id="saveRatingBtn" type="button" disabled>
@@ -245,6 +258,64 @@
         </div>
       </section>
 
+      <!-- Interview Countdown -->
+      <section
+        id="countdownSection"
+        class="history-section page-section"
+      >
+        <div class="section-heading">
+          <div>
+            <h2>Interview Countdown</h2>
+            <p>
+              Prepare smartly for your upcoming interview.
+            </p>
+          </div>
+        </div>
+
+        <div class="practice-panel">
+
+          <label for="interviewDate">
+            Your interview date
+          </label>
+
+          <input
+            type="date"
+            id="interviewDate"
+          />
+
+          <button
+            id="saveInterviewDateBtn"
+            type="button"
+          >
+            Save Interview Date
+          </button>
+
+          <p
+            id="countdownMessage"
+            class="message"
+            aria-live="polite"
+          ></p>
+
+          <div id="countdownResult" class="hidden">
+
+            <h2 id="daysRemaining">
+              0 days remaining
+            </h2>
+
+            <p id="countdownSubtitle"></p>
+
+            <h3>Your Daily Preparation Plan</h3>
+
+            <p id="dailyTarget"></p>
+
+            <div id="countdownTasks"></div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Footer -->
       <footer class="app-footer">
         PrepMate · Practice consistently. Grow confidently.
       </footer>

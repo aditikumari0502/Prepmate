@@ -14,7 +14,8 @@ body {
 
 button,
 select,
-textarea {
+textarea,
+input {
   font: inherit;
 }
 
@@ -247,7 +248,8 @@ button {
 }
 
 .practice-panel select,
-.practice-panel textarea {
+.practice-panel textarea,
+.practice-panel input[type="date"] {
   width: 100%;
   padding: 14px 15px;
   border: 1px solid #dce2ee;
@@ -260,7 +262,8 @@ button {
 }
 
 .practice-panel select:focus,
-.practice-panel textarea:focus {
+.practice-panel textarea:focus,
+.practice-panel input[type="date"]:focus {
   border-color: #536dfe;
   box-shadow: 0 0 0 4px rgba(83, 109, 254, 0.09);
 }
@@ -446,6 +449,186 @@ button {
   margin-top: 10px;
 }
 
+/* ========== SELF RATING SECTION ========== */
+
+.rating-section {
+  margin-top: 24px;
+  padding: 22px;
+  background: #f8f9ff;
+  border: 1px solid #e9edff;
+  border-radius: 13px;
+}
+
+.rating-section h3 {
+  color: #172554;
+  margin-bottom: 10px;
+}
+
+.rating-section p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.rating-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.practice-panel .rating-btn {
+  background: white;
+  color: #172554;
+  padding: 10px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.practice-panel .rating-btn:hover {
+  background: #eef1ff;
+  border-color: #465ee8;
+}
+
+.practice-panel .rating-btn.selected {
+  background: #465ee8;
+  color: white;
+  border-color: #465ee8;
+}
+
+#saveRatingBtn {
+  padding: 11px 20px;
+}
+
+#ratingMessage {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* ========== INTERVIEW COUNTDOWN ========== */
+
+#countdownSection {
+  margin-bottom: 42px;
+}
+
+#countdownSection .section-heading {
+  margin-bottom: 22px;
+}
+
+#countdownSection .practice-panel {
+  max-width: 100%;
+}
+
+#interviewDate {
+  display: block;
+  max-width: 380px;
+  min-height: 46px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+#saveInterviewDateBtn {
+  min-height: 42px;
+}
+
+#countdownMessage {
+  line-height: 1.6;
+}
+
+#countdownResult {
+  margin-top: 28px;
+  padding-top: 25px;
+  border-top: 1px solid #e7ebf5;
+}
+
+#countdownResult h2#daysRemaining {
+  display: inline-block;
+  color: #172554;
+  background: #eef1ff;
+  border: 1px solid #dfe5ff;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin: 0 0 12px;
+  font-size: 25px;
+  line-height: 1.4;
+}
+
+#countdownSubtitle {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 5px 0 25px;
+}
+
+#countdownResult h3 {
+  color: #172554;
+  font-size: 18px;
+  margin: 22px 0 10px;
+}
+
+#dailyTarget {
+  color: #45516a;
+  background: #f8f9ff;
+  border: 1px solid #e5eaff;
+  border-radius: 10px;
+  padding: 15px 17px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 12px 0 22px;
+}
+
+#countdownTasks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#countdownTasks h3 {
+  color: #172554;
+  font-size: 16px;
+  margin: 8px 0 12px;
+}
+
+#countdownTasks p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+#countdownTasks ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 18px;
+}
+
+#countdownTasks li {
+  position: relative;
+  background: #f8f9fc;
+  border: 1px solid #e8ecf5;
+  border-radius: 10px;
+  padding: 13px 16px 13px 35px;
+  margin-bottom: 9px;
+  color: #45516a;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#countdownTasks li::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 19px;
+  width: 7px;
+  height: 7px;
+  background: #536dfe;
+  border-radius: 50%;
+}
+
+#countdownTasks li:hover {
+  border-color: #cbd5ff;
+  background: #f5f6ff;
+}
+
 /* ========== FOOTER ========== */
 
 .app-footer {
@@ -535,59 +718,21 @@ button {
   .row button {
     width: 100%;
   }
-}
 
-/* ========== SELF RATING SECTION ========== */
+  #countdownResult h2#daysRemaining {
+    font-size: 21px;
+    padding: 13px 15px;
+  }
 
-.rating-section {
-  margin-top: 24px;
-  padding: 22px;
-  background: #f8f9ff;
-  border: 1px solid #e9edff;
-  border-radius: 13px;
-}
+  #interviewDate {
+    max-width: 100%;
+  }
 
-.rating-section h3 {
-  color: #172554;
-  margin-bottom: 10px;
-}
+  #saveInterviewDateBtn {
+    width: 100%;
+  }
 
-.rating-section p {
-  color: #64748b;
-  line-height: 1.6;
-}
-
-.rating-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 18px 0;
-}
-
-.practice-panel .rating-btn {
-  background: white;
-  color: #172554;
-  padding: 10px 18px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-}
-
-.practice-panel .rating-btn:hover {
-  background: #eef1ff;
-  border-color: #465ee8;
-}
-
-.practice-panel .rating-btn.selected {
-  background: #465ee8;
-  color: white;
-  border-color: #465ee8;
-}
-
-#saveRatingBtn {
-  padding: 11px 20px;
-}
-
-#ratingMessage {
-  margin-top: 12px;
-  font-size: 14px;
+  #countdownTasks li {
+    padding-right: 12px;
+  }
 }
