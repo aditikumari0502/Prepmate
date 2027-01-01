@@ -76,6 +76,23 @@ http://localhost:8080
 - User authentication and personalised accounts.
 - Deployment for public access.
 
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Question Practice
+![Question Practice](screenshots/practice.png)
+
+### Answer History
+![Answer History](screenshots/history.png)
+
+### Weak Questions
+![Weak Questions](screenshots/weak-questions.png)
+
+### Interview Countdown and Preparation Planner
+![Interview Planner](screenshots/interview-planner.png)
+
 ## Author
 
 **Aditi Kumari**  
